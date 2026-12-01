@@ -17,10 +17,14 @@ npm run typecheck    # tsc --noEmit strict, tous les workspaces
 
 Avant de déclarer une tâche finie : `npm run typecheck && npm test` doivent passer au vert.
 
-**Shell de l'agent :** le chargement différé de nvm du `.zshrc` part en boucle dans le shell des
-outils. Préfixe les commandes avec
-`PATH="$HOME/.nvm/versions/node/v24.9.0/bin:$PATH"`, ou appelle ce `node` par son chemin
-complet. La CLI `claude` n'est pas dans ce PATH : le MCP est déclaré dans `.mcp.json`.
+**Shell de l'agent :** le chargement différé de nvm du `.zshrc` définit des fonctions `node`,
+`npm` et `npx` qui partent en boucle dans le shell des outils. Préfixe chaque commande avec :
+`unset -f node npm npx nvm 2>/dev/null; export PATH="$HOME/.nvm/versions/node/v24.9.0/bin:$PATH";`
+La CLI `claude` n'est pas dans ce PATH : le MCP est déclaré dans `.mcp.json`.
+
+**npm :** `vite` est déclaré explicitement à la racine. Sinon, npm 11 efface le binaire natif de
+rolldown à la deuxième installation (`Cannot find native binding`). En cas de doute :
+`rm -rf node_modules package-lock.json && npm install`.
 
 ## Structure
 

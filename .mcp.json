@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "oreille": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["apps/tools/src/main.ts"]
+    }
+  }
+}

@@ -18,7 +18,12 @@ en isolation.
 - Node 24 LTS est fixé par `.nvmrc`, avec `engines.node >= 22`.
 - `core` est pur : pas d'import de `node:*`, pas d'horloge ni d'aléa implicites (injectés).
 
+- Paquets d'outillage acceptés en plus de la liste, sans code à l'exécution : `@types/node` et
+  `@types/ws` (types), `@sveltejs/vite-plugin-svelte` (plugin officiel, indispensable pour
+  Svelte avec Vite). `vite` est déclaré à la racine pour contourner un bug de npm 11 sur les
+  binaires natifs optionnels.
+
 ## Conséquences
-Il n'y a pas d'étape de build pour le serveur ni pour les outils. Si l'effacement des types pose
-problème avec les liens symboliques des workspaces, on se rabat sur `tsc -b`. Le spike MCP sert
-à le vérifier.
+Il n'y a pas d'étape de build pour le serveur ni pour les outils. **Vérifié par le spike
+(2026-12-01)** : Node 24 exécute `apps/server` et `apps/tools`, qui importent `@oreille/core`
+via le lien symbolique du workspace, sans build. TypeScript 7.0 sert au typecheck.
