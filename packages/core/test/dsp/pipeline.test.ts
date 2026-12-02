@@ -29,7 +29,8 @@ describe('test signal through the pipeline — acceptance (ADR 0012)', () => {
   it('reads −12.0 ± 0.3 c on la 3 and proposes 440 Hz for today', () => {
     const pipeline = new MeasurementPipeline({
       sampleRate: SR,
-      target: { ...targetFor(49), bPrior: TEST_SIGNAL.b, targetReferenceHz: partialHz(440, TEST_SIGNAL.b, 1) },
+      // la 3 at 440 Hz: its first partial, as with a tuning fork.
+      target: { ...targetFor(49), bPrior: TEST_SIGNAL.b, targetReferenceHz: 440 },
     });
     const events = run(pipeline, createTestSignal({ sampleRate: SR }).next(10 * SR));
 
@@ -49,7 +50,7 @@ describe('test signal through the pipeline — acceptance (ADR 0012)', () => {
   it('measures the beats of the two-string test signal (+3 c ≈ 0.76 beat/s)', () => {
     const pipeline = new MeasurementPipeline({
       sampleRate: SR,
-      target: { ...targetFor(49, 440, 1), bPrior: TEST_SIGNAL.b, targetReferenceHz: partialHz(440, TEST_SIGNAL.b, 1) },
+      target: { ...targetFor(49, 440, 1), bPrior: TEST_SIGNAL.b, targetReferenceHz: 440 },
     });
     const events = run(pipeline, createTestSignal({ sampleRate: SR, secondString: true }).next(12 * SR));
     const expected = partialHz(TEST_SIGNAL.f0Hz, TEST_SIGNAL.b, 1) * (2 ** (3 / 1200) - 1);

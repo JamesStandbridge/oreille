@@ -45,17 +45,15 @@ describe('MCP tools over stdio', () => {
     const result = await client.callTool({ name: 'lire_mesure', arguments: {} });
     expect(result.isError).toBeFalsy();
     const reading = JSON.parse(text(result));
-    expect(reading.source).toBe('test');
-    expect(reading.mesure.ecart_cents).toBe(-12);
+    expect(reading).toMatchObject({ source: 'micro', etape: 0, mesure: null, consigne: { id: 'PROFIL_DU_PIANO' } });
   });
 
-  it('regler applies a note and relays a refusal', async () => {
-    const ok = await client.callTool({ name: 'regler', arguments: { note: 'C#4' } });
-    expect(JSON.parse(text(ok)).note.fr).toBe('do♯ 3');
-
+  it('regler relays the server’s refusal verbatim', async () => {
     const refused = await client.callTool({ name: 'regler', arguments: { a4_hz: 446 } });
     expect(refused.isError).toBe(true);
-    expect(text(refused)).toMatch(/^Refusé : .*au-delà de 30 c/);
+    expect(text(refused)).toBe('Écoute d’abord le la 3 (étape 1) : la hauteur du jour en dépend.');
+    const step = await client.callTool({ name: 'regler', arguments: { note: 'C#4' } });
+    expect(text(step)).toBe('Le choix de la note se fait à l’étape 4.');
   });
 
   it('voir_photo says there is none, then returns the JPEG and its metadata', async () => {

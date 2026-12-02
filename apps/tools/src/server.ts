@@ -101,7 +101,8 @@ export function createToolsServer(baseUrl = DEFAULT_BASE_URL): McpServer {
         const body: unknown = await response.json();
         const result = SettingsResultSchema.safeParse(body);
         if (!result.success) return failure(`Réponse inattendue (HTTP ${response.status}) : ${JSON.stringify(body)}`);
-        return result.data.ok ? json(result.data.etat) : failure(`Refusé : ${result.data.refus}`);
+        // The server's reason is relayed verbatim (CLAUDE.md, coaching rule 8).
+        return result.data.ok ? json(result.data.etat) : failure(result.data.refus);
       }),
   );
 

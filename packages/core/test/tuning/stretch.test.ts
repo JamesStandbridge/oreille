@@ -9,7 +9,8 @@ import {
   octavePairs,
   octaveWidthCents,
   stretchEnvelope,
-  targetF0Hz,
+  f0FromFirstPartial,
+  targetFirstPartialHz,
 } from '../../src/tuning/stretch.ts';
 
 const LAST_WOUND = 28;
@@ -86,8 +87,10 @@ describe('octave widths', () => {
     for (const upper of [20, 40, 46, 76, 88]) {
       const lower = upper - 12;
       const m = (octavePairs(upper)[0] as { m: number }).m;
-      const fu = partialHz(targetF0Hz(curve, upper, 440), inharmonicityAt(model, upper), m);
-      const fl = partialHz(targetF0Hz(curve, lower, 440), inharmonicityAt(model, lower), 2 * m);
+      const bu = inharmonicityAt(model, upper);
+      const bl = inharmonicityAt(model, lower);
+      const fu = partialHz(f0FromFirstPartial(targetFirstPartialHz(curve, upper, 440), bu), bu, m);
+      const fl = partialHz(f0FromFirstPartial(targetFirstPartialHz(curve, lower, 440), bl), bl, 2 * m);
       expect(1200 * Math.log2(fu / fl)).toBeCloseTo(0, 6);
     }
   });
@@ -116,10 +119,11 @@ describe('computeStretch', () => {
     expect(computeStretch((k) => (k < 49 ? 0.05 : 0)).source).toBe('average');
   });
 
-  it('targets the stretched fundamental on today’s pitch', () => {
+  it('targets the stretched first partial on today’s pitch, and derives f0 from it', () => {
     const curve = averageStretch();
-    expect(targetF0Hz(curve, 49, 436)).toBe(436);
-    expect(targetF0Hz(curve, 1, 440)).toBeCloseTo(equalTemperedHz(1) * 2 ** (-30 / 1200), 9);
+    expect(targetFirstPartialHz(curve, 49, 436)).toBe(436);
+    expect(targetFirstPartialHz(curve, 1, 440)).toBeCloseTo(equalTemperedHz(1) * 2 ** (-30 / 1200), 9);
+    expect(partialHz(f0FromFirstPartial(440, 4e-4), 4e-4, 1)).toBeCloseTo(440, 9);
   });
 });
 

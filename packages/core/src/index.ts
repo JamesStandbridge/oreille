@@ -14,3 +14,4 @@ export * from './tuning/day-pitch.ts';
 export * from './tuning/stretch.ts';
 export * from './tuning/string-machine.ts';
 export * from './tuning/unison.ts';
+export * from './tuning/plan.ts';

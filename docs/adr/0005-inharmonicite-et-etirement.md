@@ -8,6 +8,11 @@ L'étirement d'un piano droit dépend de son B, différent de part et d'autre du
 cordes filées et cordes lisses.
 
 ## Décision
+- **Une hauteur désigne le 1er partiel**, celui qu'on entend et qu'on compare à un diapason :
+  « la 3 à 440 Hz » veut dire que le 1er partiel du la 3 sonne à 440 Hz. La fondamentale
+  théorique f0 en découle par f0 = f1/√(1+B). Avec B ≈ 8·10⁻⁴, les deux diffèrent d'environ
+  0,35 c au la 3 (constaté le 2026-12-02 : sans cette convention, le signal de test lisait −12,33 c).
+  La courbe d'étirement est exprimée sur le 1er partiel.
 - B est mesuré sur 6 à 8 cordes seules :
   - les la mesurables de chaque octave ;
   - la dernière corde filée ;

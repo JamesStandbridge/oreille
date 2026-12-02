@@ -2,6 +2,11 @@
   "name": "@oreille/server",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts" },
-  "dependencies": { "@oreille/core": "*" }
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@oreille/core": "*",
+    "ws": "^8.23.1"
+  }
 }

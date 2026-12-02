@@ -17,6 +17,7 @@ const SAMPLES: { [I in InstructionId]: InstructionParams<I>[] } = {
   FRAPPE_FORT: [{ remaining: 2 }, { remaining: 1 }],
   CORDE_VALIDEE: [{ next: 'la♯ 3 (A♯4)' }],
   NOTE_TERMINEE: [undefined],
+  PASSAGE_TERMINE: [{ next: 'la finition' }, { next: 'les unissons' }],
   ISOLE_CORDE: [{ corde: 'milieu' }, { corde: 'laterale_grave' }, { corde: 'laterale_aigue' }],
   ECOUTE_ENSEMBLE: [{ corde: 'laterale_grave' }, { corde: 'laterale_aigue' }],
   BATTEMENTS: [
@@ -25,6 +26,7 @@ const SAMPLES: { [I in InstructionId]: InstructionParams<I>[] } = {
     { perSec: 1, trend: 'stable' },
   ],
   UNISSON_JUSTE: [undefined],
+  PROFIL_DU_PIANO: [undefined],
   JOUE_LA_3: [{ remaining: 3 }, { remaining: 1 }],
   HAUTEUR_DU_JOUR: [
     { hz: 440, cents: 0 },
@@ -39,6 +41,7 @@ const SAMPLES: { [I in InstructionId]: InstructionParams<I>[] } = {
   SATURATION: [undefined],
   PAS_DE_SIGNAL: [undefined],
   SIGNAL_TEST: [undefined],
+  MICRO_FILTRE: [undefined],
 };
 
 function allSentences(): { id: string; texte: string }[] {

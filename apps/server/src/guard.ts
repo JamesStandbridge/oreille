@@ -34,9 +34,10 @@ export function createGuard(config: GuardConfig): (input: GuardInput) => GuardVe
     if (input.isUpgrade && input.origin === undefined) {
       return { ok: false, status: 403, reason: 'Origin requise pour le WebSocket' };
     }
+    // Both types force a CORS preflight, which we never answer: no cross-site write.
     const mutating = input.method !== 'GET' && input.method !== 'HEAD';
-    if (mutating && !isJson(input.contentType)) {
-      return { ok: false, status: 415, reason: 'application/json requis' };
+    if (mutating && !isJson(input.contentType) && input.contentType !== 'image/jpeg') {
+      return { ok: false, status: 415, reason: 'application/json ou image/jpeg requis' };
     }
     return { ok: true };
   };

@@ -42,5 +42,7 @@ describe('guard', () => {
     expect(guard({ ...base, method: 'POST' })).toMatchObject({ ok: false, status: 415 });
     expect(guard({ ...base, method: 'POST', contentType: 'text/plain' })).toMatchObject({ ok: false, status: 415 });
     expect(guard({ ...base, method: 'POST', contentType: 'application/json; charset=utf-8' })).toEqual({ ok: true });
+    expect(guard({ ...base, method: 'POST', contentType: 'image/jpeg' })).toEqual({ ok: true });
+    expect(guard({ ...base, method: 'POST', contentType: 'multipart/form-data' })).toMatchObject({ ok: false, status: 415 });
   });
 });

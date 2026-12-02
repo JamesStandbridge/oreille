@@ -9,7 +9,9 @@ import { synthesizeStrike, type SynthString } from './string-synth.ts';
 export const TEST_SIGNAL = {
   key: 49,
   offsetCents: -12,
-  f0Hz: 440 * 2 ** (-12 / 1200),
+  /** First partial (the pitch heard) at 440 Hz − 12 c ≈ 436.97 Hz. */
+  firstPartialHz: 440 * 2 ** (-12 / 1200),
+  f0Hz: (440 * 2 ** (-12 / 1200)) / Math.sqrt(1 + 4e-4),
   b: 4e-4,
   periodS: 3,
   beatPeriodS: 6,

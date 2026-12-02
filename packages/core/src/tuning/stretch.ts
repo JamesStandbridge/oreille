@@ -1,5 +1,6 @@
 /**
- * Stretch curve (ADR 0005): deviation from equal temperament, in cents, with la 3 (A4) at 0.
+ * Stretch curve (ADR 0005): deviation from equal temperament, in cents, of the *first partial*
+ * (the pitch heard, what a tuning fork is compared with), with la 3 (A4) at 0.
  * Octaves are tuned by matching partials, so that the octave sounds beatless:
  *   - central octave la 2–la 3: la 2 on the 4:2 pair, the notes between interpolated;
  *   - upward: 4:2 up to do 5 (C6), then 2:1;
@@ -48,8 +49,10 @@ export function octavePairs(upperKey: number): PairWeight[] {
   return [{ m: 1, weight: 1 }];
 }
 
+/** Octave width between first partials: the f0 width corrected by each string's own √(1+B). */
 function blendedWidth(bLower: number, bUpper: number, upperKey: number): number {
-  return octavePairs(upperKey).reduce((sum, { m, weight }) => sum + weight * octaveWidthCents(bLower, bUpper, m), 0);
+  const f0Width = octavePairs(upperKey).reduce((sum, { m, weight }) => sum + weight * octaveWidthCents(bLower, bUpper, m), 0);
+  return f0Width + 600 * Math.log2((1 + bUpper) / (1 + bLower));
 }
 
 /** Width in cents of a beatless octave whose upper note's partial m meets the lower note's 2m. */
@@ -105,7 +108,7 @@ export function computeStretch(bOf: (key: number) => number): StretchCurve {
   const equal = (key: number) => (key - A4_KEY) * 100;
 
   // la 2 from la 3 on the 4:2 pair, then the central octave interpolated.
-  const a3 = equal(A4_KEY) - octaveWidthCents(bOf(A3_KEY), bOf(A4_KEY), 2);
+  const a3 = equal(A4_KEY) - blendedWidth(bOf(A3_KEY), bOf(A4_KEY), A4_KEY);
   offsets[A3_KEY] = a3 - equal(A3_KEY);
   for (let key = A3_KEY + 1; key < A4_KEY; key++) {
     offsets[key] = ((offsets[A3_KEY] as number) * (A4_KEY - key)) / (A4_KEY - A3_KEY);
@@ -127,8 +130,13 @@ export function computeStretch(bOf: (key: number) => number): StretchCurve {
   return { source: 'measured', offsetsCents: offsets };
 }
 
-/** Target fundamental of a key: equal temperament on today's la 3, plus the stretch. */
-export function targetF0Hz(curve: StretchCurve, key: number, a4Hz: number): number {
+/** Target of the first partial of a key: equal temperament on today's la 3, plus the stretch. */
+export function targetFirstPartialHz(curve: StretchCurve, key: number, a4Hz: number): number {
   assertKey(key);
   return a4Hz * 2 ** ((key - A4_KEY) / 12) * 2 ** ((curve.offsetsCents[key] as number) / 1200);
+}
+
+/** Theoretical fundamental f0 of a string whose first partial is `firstPartialHz`. */
+export function f0FromFirstPartial(firstPartialHz: number, b: number): number {
+  return firstPartialHz / Math.sqrt(1 + b);
 }

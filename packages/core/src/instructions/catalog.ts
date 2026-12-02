@@ -40,6 +40,7 @@ export const CATALOG = {
     p.remaining > 1 ? `Frappe fort encore ${p.remaining} fois.` : 'Frappe fort encore une fois.',
   CORDE_VALIDEE: (p: { next: string }) => `Corde validée. Suivante : ${p.next}.`,
   NOTE_TERMINEE: () => 'Toutes les cordes sont faites.',
+  PASSAGE_TERMINE: (p: { next: string }) => `Passage terminé. On passe à ${p.next}.`,
 
   // — Mutes and unisons —
   ISOLE_CORDE: (p: { corde: StringName }) => `Place les sourdines : seule ${STRING_LABEL[p.corde]} doit sonner.`,
@@ -50,6 +51,7 @@ export const CATALOG = {
   UNISSON_JUSTE: () => 'Plus de battement : unisson juste. Relâche la cheville.',
 
   // — Steps —
+  PROFIL_DU_PIANO: () => 'Renseigne le profil du piano : touches, cordes, sourdines.',
   JOUE_LA_3: (p: { remaining: number }) =>
     `Joue le la 3 (A4), bien fort${p.remaining > 1 ? ` : encore ${p.remaining} fois` : ' : une dernière fois'}.`,
   HAUTEUR_DU_JOUR: (p: { hz: number; cents: number }) =>
@@ -69,6 +71,7 @@ export const CATALOG = {
   SATURATION: () => 'Son saturé : éloigne le Mac ou joue moins fort.',
   PAS_DE_SIGNAL: () => 'Je n’entends rien : vérifie le micro.',
   SIGNAL_TEST: () => 'Signal de test actif : ce n’est pas ton piano.',
+  MICRO_FILTRE: () => 'Le micro filtre le son : règle le mode micro de macOS sur « Standard ».',
 } as const;
 
 export type InstructionId = keyof typeof CATALOG;
