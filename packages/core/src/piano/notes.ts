@@ -49,11 +49,10 @@ function stripAccents(text: string): string {
   return text.normalize('NFD').replace(/\p{Diacritic}/gu, '');
 }
 
-function accidentalOffset(accidental: string): number | null {
+/** The patterns only let '', '#', '♯', 'b' or '♭' through. */
+function accidentalOffset(accidental: string): number {
   if (accidental === '') return 0;
-  if (accidental === '#' || accidental === '♯') return 1;
-  if (accidental === 'b' || accidental === '♭') return -1;
-  return null;
+  return accidental === '#' || accidental === '♯' ? 1 : -1;
 }
 
 function keyFromParts(pitchClass: number, intlOctave: number): number | null {
@@ -74,19 +73,13 @@ export function parseNote(input: string): number | null {
   const fr = FR_PATTERN.exec(text);
   if (fr) {
     const [, name = '', accidental = '', octave = ''] = fr;
-    const base = FR_BASE[name];
-    const offset = accidentalOffset(accidental);
-    if (base === undefined || offset === null) return null;
-    return keyFromParts(base + offset, Number(octave.replace('−', '-')) + 1);
+    return keyFromParts((FR_BASE[name] as number) + accidentalOffset(accidental), Number(octave.replace('−', '-')) + 1);
   }
 
   const intl = INTL_PATTERN.exec(text);
   if (intl) {
     const [, name = '', accidental = '', octave = ''] = intl;
-    const base = INTL_BASE[name];
-    const offset = accidentalOffset(accidental);
-    if (base === undefined || offset === null) return null;
-    return keyFromParts(base + offset, Number(octave));
+    return keyFromParts((INTL_BASE[name] as number) + accidentalOffset(accidental), Number(octave));
   }
 
   return null;

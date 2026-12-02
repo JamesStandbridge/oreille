@@ -1,2 +1,10 @@
-export * from './notes.ts';
 export * from './api.ts';
+export * from './piano/notes.ts';
+export * from './piano/registers.ts';
+export * from './dsp/pipeline.ts';
+export { estimateBeats, type BeatEstimate } from './dsp/beats.ts';
+export { analyzeString, analysisConfidence, measuredPartialHz, type StringAnalysis } from './dsp/string-analysis.ts';
+export { fitInharmonicity, type InharmonicFit, type MeasuredPartial } from './dsp/inharmonic-fit.ts';
+export { createTestSignal, TEST_SIGNAL, type TestSignal } from './synth/test-signal.ts';
+export { synthesizeStrike, type SynthString, type StrikeOptions } from './synth/string-synth.ts';
+export * from './tuning/day-pitch.ts';

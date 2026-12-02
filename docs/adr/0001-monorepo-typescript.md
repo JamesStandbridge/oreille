@@ -20,7 +20,7 @@ en isolation.
 
 - Paquets d'outillage acceptés en plus de la liste, sans code à l'exécution : `@types/node` et
   `@types/ws` (types), `@sveltejs/vite-plugin-svelte` (plugin officiel, indispensable pour
-  Svelte avec Vite). `vite` est déclaré à la racine pour contourner un bug de npm 11 sur les
+  Svelte avec Vite), `@vitest/coverage-v8` (couverture de vitest, pour exiger 100 % sur `core`). `vite` est déclaré à la racine pour contourner un bug de npm 11 sur les
   binaires natifs optionnels.
 
 ## Conséquences

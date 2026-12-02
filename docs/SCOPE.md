@@ -44,8 +44,9 @@ Flux : micro (ou signal de test) → trames → serveur (détection de frappe �
    suivant l'attaque sont ignorées (réglable de 60 à 100 ms).
 2. **Fenêtre adaptée au registre** : de 1,0 s dans l'extrême grave à 0,12 s dans l'aigu,
    fenêtre de Blackman, zéro-padding ×4.
-3. **Note verrouillée** : les partiels sont cherchés autour de `n·f0·√(1+B·n²)` (B du modèle),
-   dans une fenêtre de ±150 c. La précision sous le bin vient d'une interpolation
+3. **Note verrouillée** : les partiels sont cherchés autour de `n·f0·√(1+B·n²)` (B du modèle).
+   La série entière est d'abord calée dans ±150 c, puis chaque partiel est retenu si son SNR
+   local atteint 15 dB. La précision sous le bin vient d'une interpolation
    quadratique sur le log-module.
 4. **Fit** : régression linéaire pondérée par le SNR de `(fn/n)² = f0² + f0²·B·n²`, qui donne
    f0 et B.
@@ -122,7 +123,8 @@ cordes ensemble jusqu'à zéro battement. Le protocole exact dépend des sourdin
 
 - La 3 synthétique à 440 Hz − 12 c (≈ 436,97 Hz), partiels inharmoniques (B = 4·10⁻⁴),
   décroissance réaliste par partiel, bruit pour un SNR de 30 dB, une frappe toutes les 3 s.
-- Option : 2e corde décalée de +1,5 c pour les battements.
+- Option : 2e corde décalée de +3 c pour les battements (environ 0,76 /s), avec une frappe
+  toutes les 6 s.
 - Injecté **au niveau des trames**, côté serveur, dans la même chaîne que le micro.
 - Bandeau permanent « SIGNAL DE TEST » ; `source: "test"` dans toutes les réponses.
 - Attendu : −12,0 ± 0,3 c, cible du jour proposée à 440 Hz.

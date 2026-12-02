@@ -3,7 +3,7 @@
  * Keys are French without accents, because they are read by the coach and by James.
  */
 import { z } from 'zod';
-import { KEY_MAX, KEY_MIN } from './notes.ts';
+import { KEY_MAX, KEY_MIN } from './piano/notes.ts';
 
 export const SOURCES = ['micro', 'test'] as const;
 export const PASSES = ['remontee', 'finition', 'unissons'] as const;

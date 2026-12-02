@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { equalTemperedHz, keyToMidi, noteName, parseNote } from '../src/notes.ts';
+import { equalTemperedHz, keyToMidi, noteName, parseNote } from '../../src/piano/notes.ts';
 
 describe('noteName', () => {
   it.each([
