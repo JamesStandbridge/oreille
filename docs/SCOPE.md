@@ -70,7 +70,7 @@ Flux : micro (ou signal de test) → trames → serveur (détection de frappe �
 
 | # | Étape | Sortie |
 |---|---|---|
-| 0 | **Profil** : 85 ou 88 touches, première note à 2 cordes, première note à 3 cordes, protocole de sourdine (coins par défaut). | `profile` |
+| 0 | **Profil** : 85 ou 88 touches, première note à 2 cordes, première note à 3 cordes, dernière corde filée (cuivre), protocole de sourdine (coins par défaut). | `profile` |
 | 1 | **Écoute du la 3 (A4)** : médiane de 3 frappes. | `a4MeasuredCents` |
 | 2 | **Hauteur du jour** (ADR 0006). Avec d l'écart à 440 Hz en cents : \|d\| < 15 → 440 ; −50 ≤ d ≤ −15 → d/2 ; d < −50 → d + 30 ; **d > +15 → 440 (on redescend)**. La cible est affichée en Hz et en cents. | `a4TargetHz` |
 | 3 | **Inharmonicité** : 6 à 8 cordes seules (les la de chaque octave mesurables, la dernière corde filée, la première corde lisse). Modèle log-linéaire de B en deux segments. Courbe d'étirement (ADR 0005). | `bModel`, `stretch` |
