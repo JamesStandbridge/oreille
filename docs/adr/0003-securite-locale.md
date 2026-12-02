@@ -24,4 +24,9 @@ lire le micro ou les photos, y compris par *DNS rebinding*.
   par un test qui cherche ces appels dans les sources. Polices système uniquement.
 
 ## Conséquences
+L'UI n'embarque pas zod. Au chargement, zod v4 essaie `new Function` pour savoir s'il peut
+compiler ses validateurs ; la CSP le bloque, à raison, et le navigateur le signale. L'UI importe
+donc ses fonctions de `@oreille/core/browser`, une entrée sans zod (constaté le 2026-12-02 ; un
+test l'impose).
+
 Les tests d'intégration vérifient les refus (Host, Origin, upgrade WebSocket sans Origin).

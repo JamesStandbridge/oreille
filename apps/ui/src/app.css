@@ -1,0 +1,136 @@
+/* Oreille — sober, warm, legible from the piano bench. System fonts only (CSP, no network). */
+:root {
+  --paper: #f5f1e9;
+  --panel: #fffdf8;
+  --ink: #1d1b18;
+  --muted: #6d665b;
+  --faint: #a59d90;
+  --line: #e2dacb;
+  --accent: #b0601a;
+  --accent-soft: #f2dfc9;
+  --ok: #2d7a4c;
+  --ok-soft: #d7ecdf;
+  --warn: #a66a00;
+  --warn-soft: #f6e6c4;
+  --stop: #b3261e;
+  --stop-soft: #f7d9d6;
+  --test: #5b3a96;
+  --test-soft: #e7defa;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgb(40 30 10 / 6%), 0 6px 24px rgb(40 30 10 / 6%);
+  --serif: ui-serif, 'New York', 'Iowan Old Style', Georgia, serif;
+  --sans: -apple-system, system-ui, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12110f;
+    --panel: #1b1916;
+    --ink: #f1ece3;
+    --muted: #a69e91;
+    --faint: #6c665c;
+    --line: #2e2a25;
+    --accent: #e39a52;
+    --accent-soft: #3a2a1a;
+    --ok: #63c48a;
+    --ok-soft: #173023;
+    --warn: #e3b04f;
+    --warn-soft: #33270f;
+    --stop: #ff7a6e;
+    --stop-soft: #3a1714;
+    --test: #b79cf0;
+    --test-soft: #261d38;
+    --shadow: none;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 0.55rem 0.9rem;
+  transition: background 120ms, border-color 120ms;
+}
+
+button:hover {
+  border-color: var(--faint);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+button.danger {
+  background: var(--stop-soft);
+  border-color: var(--stop);
+  color: var(--stop);
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+kbd {
+  font-family: var(--mono);
+  font-size: 0.78em;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 0 0.35em;
+  color: var(--muted);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.label {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}

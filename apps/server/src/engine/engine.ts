@@ -659,7 +659,9 @@ export class Engine {
     return {
       reading: this.reading(),
       mode: item?.mode ?? null,
+      item,
       tolerance: item ? (item.mode === 'single' ? toleranceCents(s.pass, item.key) : 1) : null,
+      aimCents: item && item.mode !== 'together' ? this.#context(item).aimCents : 0,
       level: level ? { rmsDb: level.rmsDb, peak: level.peak, clipped: level.clipped } : null,
       a4: {
         strikesCents: s.a4.strikesCents,

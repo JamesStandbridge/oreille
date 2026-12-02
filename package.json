@@ -11,11 +11,13 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "start": "node apps/server/src/main.ts",
+    "start": "npm run build -w @oreille/ui && node apps/server/src/main.ts",
     "test": "vitest run",
     "coverage": "vitest run --coverage",
-    "typecheck": "tsc -p tsconfig.json",
-    "mcp": "node apps/tools/src/main.ts"
+    "typecheck": "tsc -p tsconfig.json && tsc -p apps/ui/tsconfig.json",
+    "mcp": "node apps/tools/src/main.ts",
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build -w @oreille/ui"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

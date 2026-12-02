@@ -4,7 +4,7 @@
  */
 import { z } from 'zod';
 import { KEY_MAX, KEY_MIN } from './piano/notes.ts';
-import type { Pass, StringRole, WorkMode } from './tuning/plan.ts';
+import type { Pass, StringRole, WorkItem, WorkMode } from './tuning/plan.ts';
 
 export const SOURCES = ['micro', 'test'] as const;
 export const API_PASSES = ['remontee', 'finition', 'unissons'] as const satisfies readonly Pass[];
@@ -128,7 +128,11 @@ export type KeyProgress = 'todo' | 'partial' | 'done';
 export type UiState = {
   readonly reading: Reading;
   readonly mode: WorkMode | null;
+  /** The string being tuned in step 4, or null. */
+  readonly item: WorkItem | null;
   readonly tolerance: number | null;
+  /** Where the tolerance band is centred, in cents from the target (over-tension in pass 1). */
+  readonly aimCents: number;
   readonly level: { readonly rmsDb: number; readonly peak: number; readonly clipped: boolean } | null;
   readonly a4: {
     readonly strikesCents: readonly number[];

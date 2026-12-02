@@ -9,6 +9,7 @@ structurante demande un nouvel ADR (modèle : `docs/adr/0000-modele.md`).
 ```bash
 npm install          # une fois
 npm start            # build de l'UI puis serveur sur http://127.0.0.1:4400
+npm run build        # build de l'UI seule (apps/ui/dist)
 npm run dev          # serveur + Vite en mode développement
 npm test             # vitest, tous les workspaces
 npm run coverage     # couverture (core : 100 % exigé)
@@ -31,7 +32,8 @@ rolldown à la deuxième installation (`Cannot find native binding`). En cas de 
 ```
 packages/core   pur : DSP, modèle du piano, étirement, consignes, machine à états, schémas zod
 apps/server     node:http + ws, 127.0.0.1:4400, session, sécurité, signal de test
-apps/ui         Svelte 5 + Vite, capture AudioWorklet, affichage seulement
+apps/ui         Svelte 5 + Vite, capture AudioWorklet, affichage seulement ;
+                importe `@oreille/core/browser` (sans zod), et les types depuis `@oreille/core`
 apps/tools      serveur MCP stdio, client mince de /api
 data/           session.json, last-photo.* (ignoré par git, jamais d'audio)
 ```
